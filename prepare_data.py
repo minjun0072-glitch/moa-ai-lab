@@ -35,6 +35,8 @@ def titanic(reader):
     rows.sort(key=lambda r:(r['F1'],r['AUROC']),reverse=True)
     winner=rows[0]['model']
     final=pipeline(winner).fit(X,y)
+    if winner=='XGBoost':
+        final[-1].save_model(DATA/'xgb.json')
     prob=final.predict_proba(features(test))[:,1]
     details=pd.DataFrame({'PassengerId':test.PassengerId,'P_survival':prob,
              'Prediction':(prob>=.5).astype(int)}).merge(ref,on='PassengerId',validate='one_to_one',sort=False)

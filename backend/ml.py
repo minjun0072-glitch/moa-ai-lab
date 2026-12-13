@@ -58,9 +58,14 @@ def report():
 
 @lru_cache(maxsize=1)
 def fitted():
-    # 891행이므로 역직렬화된 외부 모델 대신 동일 전처리와 훈련 데이터를 사용한다.
+    # 운영체제별 재학습 차이를 피하고 평가에 쓴 트리를 그대로 사용한다.
     data = pd.read_csv(DATA/'train_features.csv')
-    return pipeline(report()['winner']).fit(features(data), data.Survived)
+    model=pipeline(report()['winner'])
+    if report()['winner']=='XGBoost':
+        model[0].fit(features(data))
+        model[-1].load_model(DATA/'xgb.json')
+        return model
+    return model.fit(features(data), data.Survived)
 
 def predict(row):
     frame = features(pd.DataFrame([row]))
