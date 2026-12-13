@@ -1,0 +1,76 @@
+{
+  "winner": "XGBoost",
+  "scores": [
+    {
+      "model": "XGBoost",
+      "Recall": 0.751462,
+      "F1": 0.785933,
+      "AUROC": 0.87588,
+      "PR-AUC": 0.856567,
+      "AP": 0.85678
+    },
+    {
+      "model": "Random Forest",
+      "Recall": 0.730994,
+      "F1": 0.775194,
+      "AUROC": 0.876687,
+      "PR-AUC": 0.858193,
+      "AP": 0.858393
+    },
+    {
+      "model": "Decision Tree",
+      "Recall": 0.74269,
+      "F1": 0.77439,
+      "AUROC": 0.859311,
+      "PR-AUC": 0.825413,
+      "AP": 0.811179
+    },
+    {
+      "model": "Logistic Regression",
+      "Recall": 0.751462,
+      "F1": 0.772932,
+      "AUROC": 0.869076,
+      "PR-AUC": 0.851598,
+      "AP": 0.851794
+    },
+    {
+      "model": "Naive Bayes",
+      "Recall": 0.766082,
+      "F1": 0.760522,
+      "AUROC": 0.845077,
+      "PR-AUC": 0.778568,
+      "AP": 0.776544
+    },
+    {
+      "model": "KNN",
+      "Recall": 0.71345,
+      "F1": 0.745038,
+      "AUROC": 0.864509,
+      "PR-AUC": 0.846448,
+      "AP": 0.82955
+    }
+  ],
+  "reference": {
+    "Recall": 0.900709,
+    "F1": 0.843854,
+    "AUROC": 0.960647,
+    "PR-AUC": 0.917758,
+    "AP": 0.918319
+  },
+  "agreement": 371,
+  "confusion": [
+    [
+      244,
+      33
+    ],
+    [
+      14,
+      127
+    ]
+  ],
+  "count": 891,
+  "n_test": 418,
+  "positives": 342,
+  "age_missing": 177,
+  "source_zip_sha256": "c559c045679330585dc03f6d1ebb1edee18e0eb43ef379fadfdc473d8ec4b22c"
+}

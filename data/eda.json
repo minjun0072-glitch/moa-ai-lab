@@ -1,0 +1,1941 @@
+{
+  "genres": [
+    {
+      "genre": "Film-Noir",
+      "size": 18261,
+      "mean": 4.075
+    },
+    {
+      "genre": "Documentary",
+      "size": 7910,
+      "mean": 3.933
+    },
+    {
+      "genre": "War",
+      "size": 68527,
+      "mean": 3.893
+    },
+    {
+      "genre": "Drama",
+      "size": 354529,
+      "mean": 3.766
+    },
+    {
+      "genre": "Crime",
+      "size": 79541,
+      "mean": 3.709
+    },
+    {
+      "genre": "Animation",
+      "size": 43293,
+      "mean": 3.685
+    },
+    {
+      "genre": "Mystery",
+      "size": 40178,
+      "mean": 3.668
+    },
+    {
+      "genre": "Musical",
+      "size": 41533,
+      "mean": 3.666
+    },
+    {
+      "genre": "Western",
+      "size": 20683,
+      "mean": 3.638
+    },
+    {
+      "genre": "Romance",
+      "size": 147523,
+      "mean": 3.607
+    },
+    {
+      "genre": "Thriller",
+      "size": 189680,
+      "mean": 3.57
+    },
+    {
+      "genre": "Comedy",
+      "size": 356580,
+      "mean": 3.522
+    },
+    {
+      "genre": "Action",
+      "size": 257457,
+      "mean": 3.491
+    },
+    {
+      "genre": "Adventure",
+      "size": 133953,
+      "mean": 3.477
+    },
+    {
+      "genre": "Sci-Fi",
+      "size": 157294,
+      "mean": 3.467
+    },
+    {
+      "genre": "Fantasy",
+      "size": 36301,
+      "mean": 3.447
+    },
+    {
+      "genre": "Children's",
+      "size": 72186,
+      "mean": 3.422
+    },
+    {
+      "genre": "Horror",
+      "size": 76386,
+      "mean": 3.215
+    }
+  ],
+  "ratings": 1000209,
+  "users": 6040,
+  "movies": 3706,
+  "average": 3.582,
+  "hist": [
+    56174,
+    107557,
+    261197,
+    348971,
+    226310
+  ],
+  "names": [
+    {
+      "year": 1880,
+      "sex": "F",
+      "top": "Mary",
+      "total": 90993,
+      "share": 24.649
+    },
+    {
+      "year": 1880,
+      "sex": "M",
+      "top": "John",
+      "total": 110493,
+      "share": 44.217
+    },
+    {
+      "year": 1881,
+      "sex": "F",
+      "top": "Mary",
+      "total": 91955,
+      "share": 24.154
+    },
+    {
+      "year": 1881,
+      "sex": "M",
+      "top": "John",
+      "total": 100748,
+      "share": 43.796
+    },
+    {
+      "year": 1882,
+      "sex": "F",
+      "top": "Mary",
+      "total": 107851,
+      "share": 23.942
+    },
+    {
+      "year": 1882,
+      "sex": "M",
+      "top": "John",
+      "total": 113687,
+      "share": 42.72
+    },
+    {
+      "year": 1883,
+      "sex": "F",
+      "top": "Mary",
+      "total": 112322,
+      "share": 23.422
+    },
+    {
+      "year": 1883,
+      "sex": "M",
+      "top": "John",
+      "total": 104632,
+      "share": 42.627
+    },
+    {
+      "year": 1884,
+      "sex": "F",
+      "top": "Mary",
+      "total": 129021,
+      "share": 23.144
+    },
+    {
+      "year": 1884,
+      "sex": "M",
+      "top": "John",
+      "total": 114445,
+      "share": 41.226
+    },
+    {
+      "year": 1885,
+      "sex": "F",
+      "top": "Mary",
+      "total": 133056,
+      "share": 22.653
+    },
+    {
+      "year": 1885,
+      "sex": "M",
+      "top": "John",
+      "total": 107802,
+      "share": 40.675
+    },
+    {
+      "year": 1886,
+      "sex": "F",
+      "top": "Mary",
+      "total": 144538,
+      "share": 22.202
+    },
+    {
+      "year": 1886,
+      "sex": "M",
+      "top": "John",
+      "total": 110785,
+      "share": 40.387
+    },
+    {
+      "year": 1887,
+      "sex": "F",
+      "top": "Mary",
+      "total": 145983,
+      "share": 21.914
+    },
+    {
+      "year": 1887,
+      "sex": "M",
+      "top": "John",
+      "total": 101412,
+      "share": 39.941
+    },
+    {
+      "year": 1888,
+      "sex": "F",
+      "top": "Mary",
+      "total": 178631,
+      "share": 21.358
+    },
+    {
+      "year": 1888,
+      "sex": "M",
+      "top": "John",
+      "total": 120857,
+      "share": 39.418
+    },
+    {
+      "year": 1889,
+      "sex": "F",
+      "top": "Mary",
+      "total": 178369,
+      "share": 21.182
+    },
+    {
+      "year": 1889,
+      "sex": "M",
+      "top": "John",
+      "total": 110590,
+      "share": 38.923
+    },
+    {
+      "year": 1890,
+      "sex": "F",
+      "top": "Mary",
+      "total": 190377,
+      "share": 20.748
+    },
+    {
+      "year": 1890,
+      "sex": "M",
+      "top": "John",
+      "total": 111026,
+      "share": 38.366
+    },
+    {
+      "year": 1891,
+      "sex": "F",
+      "top": "Mary",
+      "total": 185486,
+      "share": 20.72
+    },
+    {
+      "year": 1891,
+      "sex": "M",
+      "top": "John",
+      "total": 101198,
+      "share": 37.724
+    },
+    {
+      "year": 1892,
+      "sex": "F",
+      "top": "Mary",
+      "total": 212350,
+      "share": 20.634
+    },
+    {
+      "year": 1892,
+      "sex": "M",
+      "top": "John",
+      "total": 122038,
+      "share": 36.984
+    },
+    {
+      "year": 1893,
+      "sex": "F",
+      "top": "Mary",
+      "total": 212908,
+      "share": 20.785
+    },
+    {
+      "year": 1893,
+      "sex": "M",
+      "top": "John",
+      "total": 112319,
+      "share": 36.836
+    },
+    {
+      "year": 1894,
+      "sex": "F",
+      "top": "Mary",
+      "total": 222923,
+      "share": 20.185
+    },
+    {
+      "year": 1894,
+      "sex": "M",
+      "top": "John",
+      "total": 115775,
+      "share": 35.914
+    },
+    {
+      "year": 1895,
+      "sex": "F",
+      "top": "Mary",
+      "total": 233632,
+      "share": 20.257
+    },
+    {
+      "year": 1895,
+      "sex": "M",
+      "top": "John",
+      "total": 117398,
+      "share": 35.705
+    },
+    {
+      "year": 1896,
+      "sex": "F",
+      "top": "Mary",
+      "total": 237924,
+      "share": 20.29
+    },
+    {
+      "year": 1896,
+      "sex": "M",
+      "top": "John",
+      "total": 119575,
+      "share": 35.219
+    },
+    {
+      "year": 1897,
+      "sex": "F",
+      "top": "Mary",
+      "total": 234199,
+      "share": 20.133
+    },
+    {
+      "year": 1897,
+      "sex": "M",
+      "top": "John",
+      "total": 112760,
+      "share": 35.163
+    },
+    {
+      "year": 1898,
+      "sex": "F",
+      "top": "Mary",
+      "total": 258771,
+      "share": 20.029
+    },
+    {
+      "year": 1898,
+      "sex": "M",
+      "top": "John",
+      "total": 122703,
+      "share": 34.896
+    },
+    {
+      "year": 1899,
+      "sex": "F",
+      "top": "Mary",
+      "total": 233022,
+      "share": 20.15
+    },
+    {
+      "year": 1899,
+      "sex": "M",
+      "top": "John",
+      "total": 106218,
+      "share": 34.278
+    },
+    {
+      "year": 1900,
+      "sex": "F",
+      "top": "Mary",
+      "total": 299873,
+      "share": 19.482
+    },
+    {
+      "year": 1900,
+      "sex": "M",
+      "top": "John",
+      "total": 150554,
+      "share": 34.216
+    },
+    {
+      "year": 1901,
+      "sex": "F",
+      "top": "Mary",
+      "total": 239351,
+      "share": 19.618
+    },
+    {
+      "year": 1901,
+      "sex": "M",
+      "top": "John",
+      "total": 106478,
+      "share": 33.604
+    },
+    {
+      "year": 1902,
+      "sex": "F",
+      "top": "Mary",
+      "total": 264079,
+      "share": 19.763
+    },
+    {
+      "year": 1902,
+      "sex": "M",
+      "top": "John",
+      "total": 122660,
+      "share": 33.573
+    },
+    {
+      "year": 1903,
+      "sex": "F",
+      "top": "Mary",
+      "total": 261976,
+      "share": 19.876
+    },
+    {
+      "year": 1903,
+      "sex": "M",
+      "top": "John",
+      "total": 119240,
+      "share": 33.22
+    },
+    {
+      "year": 1904,
+      "sex": "F",
+      "top": "Mary",
+      "total": 275375,
+      "share": 19.967
+    },
+    {
+      "year": 1904,
+      "sex": "M",
+      "top": "John",
+      "total": 128129,
+      "share": 32.725
+    },
+    {
+      "year": 1905,
+      "sex": "F",
+      "top": "Mary",
+      "total": 291641,
+      "share": 19.933
+    },
+    {
+      "year": 1905,
+      "sex": "M",
+      "top": "John",
+      "total": 132319,
+      "share": 32.128
+    },
+    {
+      "year": 1906,
+      "sex": "F",
+      "top": "Mary",
+      "total": 295301,
+      "share": 20.551
+    },
+    {
+      "year": 1906,
+      "sex": "M",
+      "top": "John",
+      "total": 133159,
+      "share": 32.354
+    },
+    {
+      "year": 1907,
+      "sex": "F",
+      "top": "Mary",
+      "total": 318558,
+      "share": 20.364
+    },
+    {
+      "year": 1907,
+      "sex": "M",
+      "top": "John",
+      "total": 146838,
+      "share": 31.676
+    },
+    {
+      "year": 1908,
+      "sex": "F",
+      "top": "Mary",
+      "total": 334277,
+      "share": 20.848
+    },
+    {
+      "year": 1908,
+      "sex": "M",
+      "top": "John",
+      "total": 154339,
+      "share": 31.702
+    },
+    {
+      "year": 1909,
+      "sex": "F",
+      "top": "Mary",
+      "total": 347191,
+      "share": 21.061
+    },
+    {
+      "year": 1909,
+      "sex": "M",
+      "top": "John",
+      "total": 163983,
+      "share": 31.329
+    },
+    {
+      "year": 1910,
+      "sex": "F",
+      "top": "Mary",
+      "total": 396416,
+      "share": 21.052
+    },
+    {
+      "year": 1910,
+      "sex": "M",
+      "top": "John",
+      "total": 194198,
+      "share": 31.217
+    },
+    {
+      "year": 1911,
+      "sex": "F",
+      "top": "Mary",
+      "total": 418180,
+      "share": 21.911
+    },
+    {
+      "year": 1911,
+      "sex": "M",
+      "top": "John",
+      "total": 225936,
+      "share": 31.461
+    },
+    {
+      "year": 1912,
+      "sex": "F",
+      "top": "Mary",
+      "total": 557939,
+      "share": 22.235
+    },
+    {
+      "year": 1912,
+      "sex": "M",
+      "top": "John",
+      "total": 429926,
+      "share": 30.585
+    },
+    {
+      "year": 1913,
+      "sex": "F",
+      "top": "Mary",
+      "total": 624317,
+      "share": 22.65
+    },
+    {
+      "year": 1913,
+      "sex": "M",
+      "top": "John",
+      "total": 512482,
+      "share": 30.576
+    },
+    {
+      "year": 1914,
+      "sex": "F",
+      "top": "Mary",
+      "total": 761376,
+      "share": 22.893
+    },
+    {
+      "year": 1914,
+      "sex": "M",
+      "top": "John",
+      "total": 654746,
+      "share": 30.821
+    },
+    {
+      "year": 1915,
+      "sex": "F",
+      "top": "Mary",
+      "total": 983824,
+      "share": 23.173
+    },
+    {
+      "year": 1915,
+      "sex": "M",
+      "top": "John",
+      "total": 848647,
+      "share": 30.444
+    },
+    {
+      "year": 1916,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1044249,
+      "share": 23.144
+    },
+    {
+      "year": 1916,
+      "sex": "M",
+      "top": "John",
+      "total": 890142,
+      "share": 30.665
+    },
+    {
+      "year": 1917,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1081194,
+      "share": 23.276
+    },
+    {
+      "year": 1917,
+      "sex": "M",
+      "top": "John",
+      "total": 925512,
+      "share": 30.882
+    },
+    {
+      "year": 1918,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1157585,
+      "share": 23.286
+    },
+    {
+      "year": 1918,
+      "sex": "M",
+      "top": "John",
+      "total": 1013720,
+      "share": 31.031
+    },
+    {
+      "year": 1919,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1130149,
+      "share": 22.998
+    },
+    {
+      "year": 1919,
+      "sex": "M",
+      "top": "John",
+      "total": 980215,
+      "share": 30.936
+    },
+    {
+      "year": 1920,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1198214,
+      "share": 23.248
+    },
+    {
+      "year": 1920,
+      "sex": "M",
+      "top": "John",
+      "total": 1064468,
+      "share": 31.565
+    },
+    {
+      "year": 1921,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1232845,
+      "share": 23.397
+    },
+    {
+      "year": 1921,
+      "sex": "M",
+      "top": "John",
+      "total": 1101374,
+      "share": 31.724
+    },
+    {
+      "year": 1922,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1200796,
+      "share": 23.284
+    },
+    {
+      "year": 1922,
+      "sex": "M",
+      "top": "John",
+      "total": 1088380,
+      "share": 31.967
+    },
+    {
+      "year": 1923,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1206239,
+      "share": 23.426
+    },
+    {
+      "year": 1923,
+      "sex": "M",
+      "top": "John",
+      "total": 1096227,
+      "share": 32.262
+    },
+    {
+      "year": 1924,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1248821,
+      "share": 23.295
+    },
+    {
+      "year": 1924,
+      "sex": "M",
+      "top": "Robert",
+      "total": 1132671,
+      "share": 32.656
+    },
+    {
+      "year": 1925,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1217217,
+      "share": 22.986
+    },
+    {
+      "year": 1925,
+      "sex": "M",
+      "top": "Robert",
+      "total": 1115798,
+      "share": 32.921
+    },
+    {
+      "year": 1926,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1185078,
+      "share": 22.519
+    },
+    {
+      "year": 1926,
+      "sex": "M",
+      "top": "Robert",
+      "total": 1110440,
+      "share": 33.047
+    },
+    {
+      "year": 1927,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1192207,
+      "share": 22.428
+    },
+    {
+      "year": 1927,
+      "sex": "M",
+      "top": "Robert",
+      "total": 1126259,
+      "share": 33.182
+    },
+    {
+      "year": 1928,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1152836,
+      "share": 22.368
+    },
+    {
+      "year": 1928,
+      "sex": "M",
+      "top": "Robert",
+      "total": 1107113,
+      "share": 33.155
+    },
+    {
+      "year": 1929,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1116284,
+      "share": 22.267
+    },
+    {
+      "year": 1929,
+      "sex": "M",
+      "top": "Robert",
+      "total": 1074833,
+      "share": 33.471
+    },
+    {
+      "year": 1930,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1125521,
+      "share": 22.292
+    },
+    {
+      "year": 1930,
+      "sex": "M",
+      "top": "Robert",
+      "total": 1096663,
+      "share": 33.717
+    },
+    {
+      "year": 1931,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1064233,
+      "share": 22.857
+    },
+    {
+      "year": 1931,
+      "sex": "M",
+      "top": "Robert",
+      "total": 1038586,
+      "share": 33.784
+    },
+    {
+      "year": 1932,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1066930,
+      "share": 22.951
+    },
+    {
+      "year": 1932,
+      "sex": "M",
+      "top": "Robert",
+      "total": 1043512,
+      "share": 33.563
+    },
+    {
+      "year": 1933,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1007523,
+      "share": 22.838
+    },
+    {
+      "year": 1933,
+      "sex": "M",
+      "top": "Robert",
+      "total": 990677,
+      "share": 33.427
+    },
+    {
+      "year": 1934,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1043879,
+      "share": 23.411
+    },
+    {
+      "year": 1934,
+      "sex": "M",
+      "top": "Robert",
+      "total": 1031962,
+      "share": 33.254
+    },
+    {
+      "year": 1935,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1048264,
+      "share": 24.733
+    },
+    {
+      "year": 1935,
+      "sex": "M",
+      "top": "Robert",
+      "total": 1040649,
+      "share": 33.255
+    },
+    {
+      "year": 1936,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1040068,
+      "share": 24.185
+    },
+    {
+      "year": 1936,
+      "sex": "M",
+      "top": "Robert",
+      "total": 1036662,
+      "share": 33.311
+    },
+    {
+      "year": 1937,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1063722,
+      "share": 23.587
+    },
+    {
+      "year": 1937,
+      "sex": "M",
+      "top": "Robert",
+      "total": 1065964,
+      "share": 33.605
+    },
+    {
+      "year": 1938,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1103173,
+      "share": 23.26
+    },
+    {
+      "year": 1938,
+      "sex": "M",
+      "top": "Robert",
+      "total": 1108480,
+      "share": 33.468
+    },
+    {
+      "year": 1939,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1096394,
+      "share": 23.036
+    },
+    {
+      "year": 1939,
+      "sex": "M",
+      "top": "Robert",
+      "total": 1106328,
+      "share": 33.427
+    },
+    {
+      "year": 1940,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1143281,
+      "share": 23.084
+    },
+    {
+      "year": 1940,
+      "sex": "M",
+      "top": "James",
+      "total": 1158668,
+      "share": 33.462
+    },
+    {
+      "year": 1941,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1207799,
+      "share": 23.505
+    },
+    {
+      "year": 1941,
+      "sex": "M",
+      "top": "James",
+      "total": 1227621,
+      "share": 33.574
+    },
+    {
+      "year": 1942,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1350524,
+      "share": 23.994
+    },
+    {
+      "year": 1942,
+      "sex": "M",
+      "top": "James",
+      "total": 1380468,
+      "share": 33.849
+    },
+    {
+      "year": 1943,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1394891,
+      "share": 24.43
+    },
+    {
+      "year": 1943,
+      "sex": "M",
+      "top": "James",
+      "total": 1426400,
+      "share": 34.129
+    },
+    {
+      "year": 1944,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1327077,
+      "share": 24.207
+    },
+    {
+      "year": 1944,
+      "sex": "M",
+      "top": "James",
+      "total": 1362379,
+      "share": 34.364
+    },
+    {
+      "year": 1945,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1307299,
+      "share": 23.845
+    },
+    {
+      "year": 1945,
+      "sex": "M",
+      "top": "James",
+      "total": 1346227,
+      "share": 34.312
+    },
+    {
+      "year": 1946,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1570555,
+      "share": 24.46
+    },
+    {
+      "year": 1946,
+      "sex": "M",
+      "top": "James",
+      "total": 1622540,
+      "share": 34.878
+    },
+    {
+      "year": 1947,
+      "sex": "F",
+      "top": "Linda",
+      "total": 1772246,
+      "share": 25.734
+    },
+    {
+      "year": 1947,
+      "sex": "M",
+      "top": "James",
+      "total": 1827415,
+      "share": 34.388
+    },
+    {
+      "year": 1948,
+      "sex": "F",
+      "top": "Linda",
+      "total": 1697664,
+      "share": 25.475
+    },
+    {
+      "year": 1948,
+      "sex": "M",
+      "top": "James",
+      "total": 1753472,
+      "share": 33.908
+    },
+    {
+      "year": 1949,
+      "sex": "F",
+      "top": "Linda",
+      "total": 1709607,
+      "share": 24.74
+    },
+    {
+      "year": 1949,
+      "sex": "M",
+      "top": "James",
+      "total": 1770104,
+      "share": 33.891
+    },
+    {
+      "year": 1950,
+      "sex": "F",
+      "top": "Linda",
+      "total": 1713001,
+      "share": 24.096
+    },
+    {
+      "year": 1950,
+      "sex": "M",
+      "top": "James",
+      "total": 1789936,
+      "share": 33.795
+    },
+    {
+      "year": 1951,
+      "sex": "F",
+      "top": "Linda",
+      "total": 1798537,
+      "share": 23.976
+    },
+    {
+      "year": 1951,
+      "sex": "M",
+      "top": "James",
+      "total": 1877553,
+      "share": 33.789
+    },
+    {
+      "year": 1952,
+      "sex": "F",
+      "top": "Linda",
+      "total": 1854427,
+      "share": 23.213
+    },
+    {
+      "year": 1952,
+      "sex": "M",
+      "top": "James",
+      "total": 1943533,
+      "share": 33.697
+    },
+    {
+      "year": 1953,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1880072,
+      "share": 23.108
+    },
+    {
+      "year": 1953,
+      "sex": "M",
+      "top": "Robert",
+      "total": 1968772,
+      "share": 33.235
+    },
+    {
+      "year": 1954,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1941562,
+      "share": 23.017
+    },
+    {
+      "year": 1954,
+      "sex": "M",
+      "top": "Michael",
+      "total": 2036948,
+      "share": 32.521
+    },
+    {
+      "year": 1955,
+      "sex": "F",
+      "top": "Mary",
+      "total": 1954508,
+      "share": 22.286
+    },
+    {
+      "year": 1955,
+      "sex": "M",
+      "top": "Michael",
+      "total": 2057390,
+      "share": 32.149
+    },
+    {
+      "year": 1956,
+      "sex": "F",
+      "top": "Mary",
+      "total": 2007416,
+      "share": 21.439
+    },
+    {
+      "year": 1956,
+      "sex": "M",
+      "top": "Michael",
+      "total": 2113067,
+      "share": 31.488
+    },
+    {
+      "year": 1957,
+      "sex": "F",
+      "top": "Mary",
+      "total": 2043983,
+      "share": 20.118
+    },
+    {
+      "year": 1957,
+      "sex": "M",
+      "top": "Michael",
+      "total": 2155427,
+      "share": 30.776
+    },
+    {
+      "year": 1958,
+      "sex": "F",
+      "top": "Mary",
+      "total": 2010620,
+      "share": 18.578
+    },
+    {
+      "year": 1958,
+      "sex": "M",
+      "top": "Michael",
+      "total": 2120014,
+      "share": 30.037
+    },
+    {
+      "year": 1959,
+      "sex": "F",
+      "top": "Mary",
+      "total": 2022889,
+      "share": 17.881
+    },
+    {
+      "year": 1959,
+      "sex": "M",
+      "top": "Michael",
+      "total": 2133147,
+      "share": 29.44
+    },
+    {
+      "year": 1960,
+      "sex": "F",
+      "top": "Mary",
+      "total": 2022062,
+      "share": 16.965
+    },
+    {
+      "year": 1960,
+      "sex": "M",
+      "top": "David",
+      "total": 2132588,
+      "share": 29.087
+    },
+    {
+      "year": 1961,
+      "sex": "F",
+      "top": "Mary",
+      "total": 2016762,
+      "share": 16.273
+    },
+    {
+      "year": 1961,
+      "sex": "M",
+      "top": "Michael",
+      "total": 2121629,
+      "share": 29.077
+    },
+    {
+      "year": 1962,
+      "sex": "F",
+      "top": "Lisa",
+      "total": 1966340,
+      "share": 15.947
+    },
+    {
+      "year": 1962,
+      "sex": "M",
+      "top": "Michael",
+      "total": 2068493,
+      "share": 28.783
+    },
+    {
+      "year": 1963,
+      "sex": "F",
+      "top": "Lisa",
+      "total": 1927055,
+      "share": 16.066
+    },
+    {
+      "year": 1963,
+      "sex": "M",
+      "top": "Michael",
+      "total": 2031443,
+      "share": 28.752
+    },
+    {
+      "year": 1964,
+      "sex": "F",
+      "top": "Lisa",
+      "total": 1894277,
+      "share": 15.574
+    },
+    {
+      "year": 1964,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1992762,
+      "share": 29.008
+    },
+    {
+      "year": 1965,
+      "sex": "F",
+      "top": "Lisa",
+      "total": 1764815,
+      "share": 16.045
+    },
+    {
+      "year": 1965,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1861138,
+      "share": 28.361
+    },
+    {
+      "year": 1966,
+      "sex": "F",
+      "top": "Lisa",
+      "total": 1691650,
+      "share": 15.952
+    },
+    {
+      "year": 1966,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1783577,
+      "share": 28.187
+    },
+    {
+      "year": 1967,
+      "sex": "F",
+      "top": "Lisa",
+      "total": 1650576,
+      "share": 15.767
+    },
+    {
+      "year": 1967,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1744222,
+      "share": 28.275
+    },
+    {
+      "year": 1968,
+      "sex": "F",
+      "top": "Lisa",
+      "total": 1639977,
+      "share": 16.141
+    },
+    {
+      "year": 1968,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1738585,
+      "share": 28.324
+    },
+    {
+      "year": 1969,
+      "sex": "F",
+      "top": "Lisa",
+      "total": 1686705,
+      "share": 15.918
+    },
+    {
+      "year": 1969,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1789326,
+      "share": 27.694
+    },
+    {
+      "year": 1970,
+      "sex": "F",
+      "top": "Jennifer",
+      "total": 1747811,
+      "share": 16.272
+    },
+    {
+      "year": 1970,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1858782,
+      "share": 26.852
+    },
+    {
+      "year": 1971,
+      "sex": "F",
+      "top": "Jennifer",
+      "total": 1663043,
+      "share": 16.788
+    },
+    {
+      "year": 1971,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1768325,
+      "share": 26.512
+    },
+    {
+      "year": 1972,
+      "sex": "F",
+      "top": "Jennifer",
+      "total": 1521044,
+      "share": 17.593
+    },
+    {
+      "year": 1972,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1622178,
+      "share": 26.535
+    },
+    {
+      "year": 1973,
+      "sex": "F",
+      "top": "Jennifer",
+      "total": 1457913,
+      "share": 17.654
+    },
+    {
+      "year": 1973,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1558562,
+      "share": 26.496
+    },
+    {
+      "year": 1974,
+      "sex": "F",
+      "top": "Jennifer",
+      "total": 1467227,
+      "share": 17.787
+    },
+    {
+      "year": 1974,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1572415,
+      "share": 26.544
+    },
+    {
+      "year": 1975,
+      "sex": "F",
+      "top": "Jennifer",
+      "total": 1457349,
+      "share": 17.383
+    },
+    {
+      "year": 1975,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1561378,
+      "share": 25.686
+    },
+    {
+      "year": 1976,
+      "sex": "F",
+      "top": "Jennifer",
+      "total": 1464852,
+      "share": 17.201
+    },
+    {
+      "year": 1976,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1569098,
+      "share": 25.201
+    },
+    {
+      "year": 1977,
+      "sex": "F",
+      "top": "Jennifer",
+      "total": 1532574,
+      "share": 16.736
+    },
+    {
+      "year": 1977,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1642747,
+      "share": 24.949
+    },
+    {
+      "year": 1978,
+      "sex": "F",
+      "top": "Jennifer",
+      "total": 1531242,
+      "share": 16.544
+    },
+    {
+      "year": 1978,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1641143,
+      "share": 24.633
+    },
+    {
+      "year": 1979,
+      "sex": "F",
+      "top": "Jennifer",
+      "total": 1604588,
+      "share": 17.01
+    },
+    {
+      "year": 1979,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1720781,
+      "share": 24.113
+    },
+    {
+      "year": 1980,
+      "sex": "F",
+      "top": "Jennifer",
+      "total": 1659259,
+      "share": 17.105
+    },
+    {
+      "year": 1980,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1782388,
+      "share": 23.594
+    },
+    {
+      "year": 1981,
+      "sex": "F",
+      "top": "Jennifer",
+      "total": 1666833,
+      "share": 17.34
+    },
+    {
+      "year": 1981,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1789568,
+      "share": 23.595
+    },
+    {
+      "year": 1982,
+      "sex": "F",
+      "top": "Jennifer",
+      "total": 1692036,
+      "share": 17.257
+    },
+    {
+      "year": 1982,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1812642,
+      "share": 23.882
+    },
+    {
+      "year": 1983,
+      "sex": "F",
+      "top": "Jennifer",
+      "total": 1669486,
+      "share": 18.123
+    },
+    {
+      "year": 1983,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1790670,
+      "share": 23.75
+    },
+    {
+      "year": 1984,
+      "sex": "F",
+      "top": "Jennifer",
+      "total": 1682396,
+      "share": 18.062
+    },
+    {
+      "year": 1984,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1802735,
+      "share": 23.477
+    },
+    {
+      "year": 1985,
+      "sex": "F",
+      "top": "Jessica",
+      "total": 1719450,
+      "share": 18.016
+    },
+    {
+      "year": 1985,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1846162,
+      "share": 22.76
+    },
+    {
+      "year": 1986,
+      "sex": "F",
+      "top": "Jessica",
+      "total": 1714053,
+      "share": 18.097
+    },
+    {
+      "year": 1986,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1839442,
+      "share": 22.194
+    },
+    {
+      "year": 1987,
+      "sex": "F",
+      "top": "Jessica",
+      "total": 1737508,
+      "share": 18.166
+    },
+    {
+      "year": 1987,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1865113,
+      "share": 21.857
+    },
+    {
+      "year": 1988,
+      "sex": "F",
+      "top": "Jessica",
+      "total": 1779112,
+      "share": 17.299
+    },
+    {
+      "year": 1988,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1911858,
+      "share": 21.394
+    },
+    {
+      "year": 1989,
+      "sex": "F",
+      "top": "Jessica",
+      "total": 1843057,
+      "share": 16.862
+    },
+    {
+      "year": 1989,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1999840,
+      "share": 20.434
+    },
+    {
+      "year": 1990,
+      "sex": "F",
+      "top": "Jessica",
+      "total": 1897256,
+      "share": 15.965
+    },
+    {
+      "year": 1990,
+      "sex": "M",
+      "top": "Michael",
+      "total": 2052070,
+      "share": 19.484
+    },
+    {
+      "year": 1991,
+      "sex": "F",
+      "top": "Ashley",
+      "total": 1874110,
+      "share": 14.932
+    },
+    {
+      "year": 1991,
+      "sex": "M",
+      "top": "Michael",
+      "total": 2019018,
+      "share": 18.408
+    },
+    {
+      "year": 1992,
+      "sex": "F",
+      "top": "Ashley",
+      "total": 1842818,
+      "share": 13.793
+    },
+    {
+      "year": 1992,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1995760,
+      "share": 17.322
+    },
+    {
+      "year": 1993,
+      "sex": "F",
+      "top": "Jessica",
+      "total": 1807795,
+      "share": 13.264
+    },
+    {
+      "year": 1993,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1959712,
+      "share": 16.695
+    },
+    {
+      "year": 1994,
+      "sex": "F",
+      "top": "Jessica",
+      "total": 1784407,
+      "share": 12.513
+    },
+    {
+      "year": 1994,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1930363,
+      "share": 16.338
+    },
+    {
+      "year": 1995,
+      "sex": "F",
+      "top": "Jessica",
+      "total": 1757240,
+      "share": 11.854
+    },
+    {
+      "year": 1995,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1902100,
+      "share": 16.115
+    },
+    {
+      "year": 1996,
+      "sex": "F",
+      "top": "Emily",
+      "total": 1751681,
+      "share": 11.471
+    },
+    {
+      "year": 1996,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1892700,
+      "share": 15.521
+    },
+    {
+      "year": 1997,
+      "sex": "F",
+      "top": "Emily",
+      "total": 1739331,
+      "share": 11.289
+    },
+    {
+      "year": 1997,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1883571,
+      "share": 15.298
+    },
+    {
+      "year": 1998,
+      "sex": "F",
+      "top": "Emily",
+      "total": 1765390,
+      "share": 11.157
+    },
+    {
+      "year": 1998,
+      "sex": "M",
+      "top": "Michael",
+      "total": 1909676,
+      "share": 14.666
+    },
+    {
+      "year": 1999,
+      "sex": "F",
+      "top": "Emily",
+      "total": 1772139,
+      "share": 10.737
+    },
+    {
+      "year": 1999,
+      "sex": "M",
+      "top": "Jacob",
+      "total": 1918267,
+      "share": 14.099
+    },
+    {
+      "year": 2000,
+      "sex": "F",
+      "top": "Emily",
+      "total": 1813960,
+      "share": 10.22
+    },
+    {
+      "year": 2000,
+      "sex": "M",
+      "top": "Jacob",
+      "total": 1961702,
+      "share": 13.372
+    },
+    {
+      "year": 2001,
+      "sex": "F",
+      "top": "Emily",
+      "total": 1798284,
+      "share": 9.792
+    },
+    {
+      "year": 2001,
+      "sex": "M",
+      "top": "Jacob",
+      "total": 1940498,
+      "share": 12.693
+    },
+    {
+      "year": 2002,
+      "sex": "F",
+      "top": "Emily",
+      "total": 1794358,
+      "share": 9.576
+    },
+    {
+      "year": 2002,
+      "sex": "M",
+      "top": "Jacob",
+      "total": 1938941,
+      "share": 12.387
+    },
+    {
+      "year": 2003,
+      "sex": "F",
+      "top": "Emily",
+      "total": 1824406,
+      "share": 9.621
+    },
+    {
+      "year": 2003,
+      "sex": "M",
+      "top": "Jacob",
+      "total": 1972439,
+      "share": 11.783
+    },
+    {
+      "year": 2004,
+      "sex": "F",
+      "top": "Emily",
+      "total": 1833005,
+      "share": 9.329
+    },
+    {
+      "year": 2004,
+      "sex": "M",
+      "top": "Jacob",
+      "total": 1981557,
+      "share": 11.357
+    },
+    {
+      "year": 2005,
+      "sex": "F",
+      "top": "Emily",
+      "total": 1843890,
+      "share": 8.985
+    },
+    {
+      "year": 2005,
+      "sex": "M",
+      "top": "Jacob",
+      "total": 1993285,
+      "share": 10.738
+    },
+    {
+      "year": 2006,
+      "sex": "F",
+      "top": "Emily",
+      "total": 1896468,
+      "share": 8.738
+    },
+    {
+      "year": 2006,
+      "sex": "M",
+      "top": "Jacob",
+      "total": 2050234,
+      "share": 10.148
+    },
+    {
+      "year": 2007,
+      "sex": "F",
+      "top": "Emily",
+      "total": 1916888,
+      "share": 8.764
+    },
+    {
+      "year": 2007,
+      "sex": "M",
+      "top": "Jacob",
+      "total": 2069242,
+      "share": 9.829
+    },
+    {
+      "year": 2008,
+      "sex": "F",
+      "top": "Emma",
+      "total": 1883645,
+      "share": 8.526
+    },
+    {
+      "year": 2008,
+      "sex": "M",
+      "top": "Jacob",
+      "total": 2032310,
+      "share": 9.447
+    },
+    {
+      "year": 2009,
+      "sex": "F",
+      "top": "Isabella",
+      "total": 1827643,
+      "share": 8.655
+    },
+    {
+      "year": 2009,
+      "sex": "M",
+      "top": "Jacob",
+      "total": 1973359,
+      "share": 9.188
+    },
+    {
+      "year": 2010,
+      "sex": "F",
+      "top": "Isabella",
+      "total": 1759010,
+      "share": 8.875
+    },
+    {
+      "year": 2010,
+      "sex": "M",
+      "top": "Jacob",
+      "total": 1898382,
+      "share": 8.962
+    }
+  ]
+}

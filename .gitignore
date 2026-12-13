@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.venv/
+runtime/
+models/
+__pycache__/
+*.py[cod]
+*.zip
+*.tar*
+*.db
+*.sqlite*
+evidence/
+.pytest_cache/
