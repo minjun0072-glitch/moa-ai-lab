@@ -35,7 +35,7 @@ with sync_playwright() as playwright:
         shot('07-cup','탐지 결과 ·')
         click('문서 질문')
         click('문서에서 찾기')
-        shot('08-rag','14일간')
+        shot('08-rag','14일간 1층 안내 데스크에서 보관합니다. [1]')
     except Exception:
         p.screenshot(path=str(out/'problem.png'))
         print(p.locator('body').inner_text()[-1800:])
