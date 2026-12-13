@@ -1,0 +1,62 @@
+name: Prepare vision models
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/assets.yml']
+permissions:
+  contents: read
+jobs:
+  vision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: CPU inference tools
+        run: |
+          pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install ultralytics==8.3.205 onnx==1.17.0 onnxruntime==1.22.1 'numpy<2' 'opencv-python<4.12'
+      - name: Export and verify both networks
+        run: |
+          python - <<'PY'
+          import torch, json, onnxruntime as ort
+          from torchvision.models import resnet18, ResNet18_Weights
+          from ultralytics import YOLO
+          w = ResNet18_Weights.IMAGENET1K_V1
+          model = resnet18(weights=w).eval()
+          torch.onnx.export(model, torch.zeros(1,3,224,224), 'resnet18.onnx', opset_version=17, dynamo=False)
+          detector = YOLO('yolov8n.pt')
+          detector.export(format='onnx', imgsz=640, opset=17, simplify=False, device='cpu')
+          with open('labels.json','w') as out:
+              json.dump({'imagenet':w.meta['categories'], 'coco':[detector.names[i] for i in range(80)]},out)
+          for filename, shape in [('resnet18.onnx',[1,1000]), ('yolov8n.onnx',[1,84,8400])]:
+              session = ort.InferenceSession(filename, providers=['CPUExecutionProvider'])
+              assert session.get_outputs()[0].shape == shape, session.get_outputs()[0].shape
+              print(filename, shape)
+          PY
+          zip -q vision.zip resnet18.onnx yolov8n.onnx labels.json
+          sha256sum vision.zip > SHA256SUMS
+      - name: Release models
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create vision-v1 vision.zip SHA256SUMS -R "$GITHUB_REPOSITORY" --title 'Vision weights · ResNet-18 & YOLOv8n' --notes 'ONNX inference assets. Sources and export recipe in .github/workflows/assets.yml. Ultralytics YOLOv8n under AGPL-3.0 at https://github.com/ultralytics/ultralytics/tree/v8.3.205 and PyTorch vision at https://github.com/pytorch/vision/tree/v0.22.1.'
+  windows-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolve Windows verification packages
+        run: |
+          pip download --only-binary=:all: --platform win_amd64 --python-version 3.12 --implementation cp --abi cp312 -d wheels fastapi==0.135.1 starlette==0.52.1 onnxruntime==1.22.1 'numpy<2' 'pypdf>=6,<7' 'langchain>=1.2,<2' 'langchain-google-genai>=4,<5' 'langchain-openai>=1,<2' 'httpx>=0.28,<0.29' 'protobuf>=5,<7'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-verification
+          path: wheels/
+          retention-days: 2
