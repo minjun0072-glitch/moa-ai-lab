@@ -1,0 +1,70 @@
+name: Test and package Moa Lab
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['.github/workflows/assets.yml', '.github/workflows/delivery.yml']
+permissions:
+  contents: write
+concurrency:
+  group: publish-moa
+  cancel-in-progress: true
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import a source archive from a browser upload, if present
+        if: hashFiles('moa-source.zip') != ''
+        run: |
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          with ZipFile('moa-source.zip') as z:
+              for entry in z.namelist():
+                  path = Path(entry)
+                  assert not path.is_absolute() and '..' not in path.parts
+                  assert not any(n in ('.git','.github','.env','secrets.toml') for n in path.parts)
+                  assert path.suffix in ['.py','.md','.txt','.toml','.csv','.json','.bat','.sh','.example','.jpg','.png','.yml'] or path.name in ['.gitignore','.dockerignore','Dockerfile','LICENSE']
+              z.extractall()
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm moa-source.zip
+          git add -A
+          git commit -m 'Organize application, data summaries and validation tests'
+          git push origin HEAD:main
+      - name: Build self-contained CPU image
+        run: docker build -t moa-lab:1.0 .
+      - name: Verify API, ML, vision and RAG offline
+        run: |
+          mkdir evidence
+          docker run --rm --network none moa-lab:1.0 python -m unittest discover -s tests -v 2>&1 | tee evidence/tests.txt
+          grep -q '^OK' evidence/tests.txt
+      - name: Exercise the running app and capture screens
+        run: |
+          docker run -d --name moa -p 127.0.0.1:8501:8501 -p 127.0.0.1:8000:8000 moa-lab:1.0
+          curl --retry 18 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:8501/_stcore/health
+          curl --retry 12 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:8000/health
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+          pip install playwright
+          python -m playwright install chromium
+          python tests/walkthrough.py
+      - name: Save evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: walkthrough
+          path: evidence/
+          if-no-files-found: ignore
+      - name: Export Docker archive and verified project
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          docker save moa-lab:1.0 | gzip -3 > moa-lab-image.tar.gz
+          git archive --format zip --output=moa-lab.zip HEAD
+          zip -qr walkthrough.zip evidence
+          sha256sum moa-lab-image.tar.gz moa-lab.zip walkthrough.zip > checksums.txt
+          gh release create "demo-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT" --target "$(git rev-parse HEAD)" moa-lab-image.tar.gz moa-lab.zip walkthrough.zip checksums.txt --title 'Moa Lab · application and Docker image' --notes 'Run docker load -i moa-lab-image.tar.gz and docker run --rm -p 8501:8501 -p 127.0.0.1:8000:8000 moa-lab:1.0. See README.md and walkthrough.zip for the verification record.'
