@@ -3,24 +3,26 @@ from pathlib import Path
 import streamlit as st
 import pandas as pd
 from .client import call
-from .style import title,section,result,note
+from .style import title,section,result,note,workspace
 
 def show(detect):
-    if detect:title('04','YOLOv8 NANO','객체 탐지','한 장에서 여러 물체를 찾아 위치와 신뢰도를 표시합니다.')
-    else:title('03','RESNET-18','이미지 분류','사진 한 장이 개와 고양이 중 어느 쪽에 가까운지 확인합니다.')
-    a,b=st.columns(2,gap='large')
+    if detect:title('객체 탐지','사진 속 여러 물체의 위치와 탐지 신뢰도를 확인하세요.',model='YOLOv8 Nano')
+    else:title('이미지 분류','사진 한 장이 개와 고양이 중 어느 쪽에 더 가까운지 확인하세요.',model='ResNet-18')
+    a,b=workspace()
     with a:
+        section('사진과 탐지 조건' if detect else '사진 선택',1)
         choice=st.selectbox('예제 사진',['고양이','커피와 식탁'],index=int(detect),key='example'+str(detect))
         up=st.file_uploader('내 사진으로 교체',['png','jpg','jpeg','webp'],key='upload'+str(detect))
         path=Path('data')/('coffee.png' if choice=='커피와 식탁' else 'chelsea.png')
         body=up.getvalue() if up else path.read_bytes()
         threshold=st.slider('최소 신뢰도',.10,.95,.35,.05) if detect else .35
-        go=st.button('객체 찾기' if detect else '사진 분류하기',type='primary',width='stretch')
+        go=st.button('객체 찾기' if detect else '사진 분류하기',type='primary',width='stretch',
+                     icon=':material/center_focus_strong:' if detect else ':material/image:')
         try:st.image(body,width='stretch')
         except Exception:st.warning('사진 파일을 확인하세요.');return
         st.caption('예제 · scikit-image / Stefan van der Walt, Rachel Michetti · CC0')
     with b:
-        section('분석 결과')
+        section('탐지 결과' if detect else '분류 결과',2)
         if not go:
             result('직접 실험하기','예제 사진으로 시작하세요.','원하는 사진도 올릴 수 있습니다. 처음 실행할 때 모델을 준비하는 데 시간이 걸립니다.')
             note('임계값을 높이면 확신이 낮은 상자는 사라집니다.' if detect else '한 장의 중심을 잘라 ImageNet 1,000개 클래스로 분류합니다.')

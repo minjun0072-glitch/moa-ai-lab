@@ -1,9 +1,14 @@
 [theme]
 base = "light"
-primaryColor = "#006D61"
-backgroundColor = "#FCFDFB"
-secondaryBackgroundColor = "#EFF5F3"
-textColor = "#172E35"
+primaryColor = "#2455AC"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F6FA"
+textColor = "#1B2B43"
+borderColor = "#D7DFEA"
+dataframeHeaderBackgroundColor = "#EFF3F8"
+baseRadius = "0.5rem"
+buttonRadius = "0.5rem"
+showWidgetBorder = true
 font = "sans"
 [server]
 headless = true

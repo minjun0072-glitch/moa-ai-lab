@@ -1,53 +1,87 @@
-import streamlit as st
+"""Presentation shared by the five workspaces. No remote assets or JS."""
+from base64 import b64encode
 from html import escape
+from .theme import CSS
+
+import streamlit as st
+
+BOOK = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+<rect x="3" y="2" width="33" height="36" rx="7" fill="#193962"/>
+<path d="M11 2v36" stroke="#82A4D8" stroke-width="1.6"/>
+<path d="M23 2h7v14l-3.5-2.8L23 16z" fill="#A8C8FF"/>
+<path d="M17 22h12m-12 5h8" stroke="white" stroke-width="2.3" stroke-linecap="round"/>
+</svg>"""
+
+# Each tab keeps its Korean label even if the browser cannot display masks.
+ICONS = {
+    '댓글 답변': 'M6 18l-3 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H6ZM7.5 8.5h9m-9 4H13',
+    '데이터 분석': 'M3 3v17h18M8 15v-5m5 5V4m5 11V8',
+    '이미지 분류': 'M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm-3 14 5-5 4 4 5-6 4 5M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Z',
+    '객체 탐지': 'M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3M8 8h8v8H8z',
+    '문서 질문': 'M11 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l5 5v2m-5-7v5h5M8 8h2m-2 4h3m8.5 4a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM19 19l3 3',
+}
+
+
+def uri(svg):
+    return 'data:image/svg+xml;base64,' + b64encode(svg.encode()).decode()
+
 
 def style():
-    st.html("""<style>
-    :root{--mint:#006d61;--ink:#142f37;--muted:#547078;--stroke:#dbe6e2}
-    .stApp {background:#f8faf9}
-    header[data-testid=stHeader]{background:transparent}
-    .stMainBlockContainer{max-width:1180px;padding-top:3.5rem;padding-bottom:3rem}
-    .stApp, .stApp *:not([data-testid=stIconMaterial]):not(code):not(pre):not([class*='material-symbols']){
-        font-family:'Pretendard','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',system-ui,sans-serif}
-    .stApp p{line-height:1.60}
-    div[data-testid="stForm"],div[data-testid="stVerticalBlockBorderWrapper"]{border-color:var(--stroke);background:white;border-radius:16px}
-    div[data-testid=stForm]{padding:1.15rem 1.35rem}
-    [data-testid=stMetric]{padding:.85rem 1rem;border:1px solid var(--stroke);border-radius:14px;background:white}
-    [data-testid=stMetricValue]{font-size:1.55rem;color:var(--ink);font-weight:680}
-    [data-testid=stMetricLabel] p{font-size:.82rem;color:var(--muted)}
-    .brand{display:flex;align-items:center;gap:12px;height:46px}
-    .logomark{display:grid;grid-template-columns:repeat(2,15px);gap:3px;transform:rotate(-7deg)}
-    .logomark b{height:15px;background:#07786b;border-radius:7px 7px 2px}
-    .logomark b:nth-child(2){background:#8bcab4;transform:rotate(90deg)}
-    .logomark b:nth-child(3){background:#eda45c;transform:rotate(-90deg)}
-    .logomark b:nth-child(4){background:#173d45;transform:rotate(180deg)}
-    .brand strong{font-weight:850;font-size:1.23rem;letter-spacing:.04em;color:var(--ink)}
-    .brand .divider{border-left:1px solid #c9d8d5;padding-left:14px;font-size:.88rem;color:#527079}
-    .live{display:flex;justify-content:flex-end;align-items:center;height:42px;gap:8px;font-size:.83rem;color:var(--mint)}
-    .live i{width:7px;height:7px;border-radius:50%;background:#159575;box-shadow:0 0 0 4px #e2f3eb}
-    div[data-testid=stButtonGroup]{width:100%}
-    div[data-testid=stButtonGroup] div[role=group]{width:100%}
-    div[data-testid=stButtonGroup] button{min-height:43px;flex:1;white-space:nowrap}
-    .hero{margin:.6rem 0 .25rem;line-height:1.35}
-    .hero small,.eyebrow{display:block;letter-spacing:.11em;color:var(--mint);font-weight:720;font-size:12px;margin-bottom:7px}
-    .hero h1{font-size:2rem!important;color:var(--ink);font-weight:760;letter-spacing:-.045em;padding:0 0 .35rem!important}
-    .hero p{font-size:.96rem;color:#536c72;margin:0}
-    .section{color:var(--ink);font-weight:730;font-size:1.06rem;letter-spacing:-.035em}
-    .result{padding:20px 22px;background:#e8f5f0;border-radius:13px;color:#14473f;line-height:1.78;overflow-wrap:anywhere;border:1px solid #c6e4d9}
-    .result strong{display:block;font-size:1.16rem;font-weight:720;letter-spacing:-.025em;margin-bottom:5px}
-    .result .huge{font-size:2.4rem;font-weight:760;letter-spacing:-.04em}
-    .hint{border-left:3px solid #db9d58;padding:3px 0 3px 13px;color:#53686d;line-height:1.7;font-size:.9rem}
-    .foot{margin-top:1.5rem;border-top:1px solid #dbe6e2;padding:1rem 0;font-size:12px;color:#587078;letter-spacing:.02em}
-    .stApp button,.stApp input{border-radius:10px}
-    .stApp [data-testid=stImage] img{border-radius:12px}
-    @media(max-width:750px){.stMainBlockContainer{padding:3rem 1rem}.brand .divider{display:none}.hero h1{font-size:1.65rem!important}.live{justify-content:flex-start;height:22px}}
-    </style>""")
+    css = ''
+    for index, path in enumerate(ICONS.values(), 1):
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" '
+               f'stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+               f'<path d="{path}"/></svg>')
+        css += f'.stButtonGroup button:nth-of-type({index}){{ --symbol:url("{uri(svg)}"); }}'
+    st.html(f'<style>{CSS}{css}</style>')
 
-def title(n,tag,name,lead):
-    st.html(f'<div class="hero"><small>{n} &nbsp; / &nbsp; {escape(tag)}</small><h1>{escape(name)}</h1><p>{escape(lead)}</p></div>')
 
-def section(t):st.html('<div class="section">'+escape(t)+'</div>')
-def note(t):st.html('<div class="hint">'+escape(t)+'</div>')
-def result(sub,heading,text='',big=False):
-    st.html(f"""<div class="result"><span class="eyebrow">{escape(sub)}</span>
-              <strong class="{'huge' if big else ''}">{escape(heading)}</strong>{escape(text).replace(chr(10),'<br>')}</div>""")
+def brand():
+    st.html(f"""<div class="brand"><img alt="" width="35" height="35" src="{uri(BOOK)}">
+        <strong>실습노트</strong><span class="course">인공지능모델운영</span>
+        <span class="live"><i></i><span>FastAPI</span> 연결됨</span></div>""")
+
+
+def title(name, lead, *, model='', engine=None):
+    if engine:
+        model = '답변 방식 &nbsp; <b>' + ('Gemini + LangChain' if engine == 'gemini' else '로컬 검색') + '</b>'
+    else:
+        model = escape(model)
+    tag = f'<span class="method">{model}</span>' if model else ''
+    st.html(f'<div class="intro"><div><h1>{escape(name)}</h1>{tag}</div><p>{escape(lead)}</p></div>')
+
+
+def workspace():
+    with st.container(key='workspace', gap=None):
+        return st.columns(2, gap='small', border=True)
+
+
+def section(t, step=None):
+    badge = f'<span class="step">{int(step)}</span>' if step else ''
+    st.html(f'<h2 class="section">{badge}{escape(t)}</h2>',width='content')
+
+
+def note(t):
+    st.html('<div class="hint">' + escape(t) + '</div>')
+
+
+def result(sub, heading, text='', big=False):
+    st.html(f"""<div class="result"><span>{escape(sub)}</span>
+        <strong class="{'huge' if big else ''}">{escape(heading)}</strong>
+        {escape(text).replace(chr(10),'<br>')}</div>""")
+
+
+def empty_reply():
+    st.html("""<div class="waiting">
+        <strong>첫 문의를 보내 보세요.</strong>
+        <p>예시 그대로 전송해도 됩니다. 답변 초안과 참고한 FAQ가 여기에 표시됩니다.</p>
+        </div>
+        <div class="examples"><strong>다른 예시 질문</strong>
+        <ul><li>노트북은 몇 시간 빌릴 수 있나요?</li>
+        <li>스터디룸을 예약하려면 어떻게 하나요?</li></ul></div>""")
+    note('댓글 수신 → 중복 확인 → FAQ 조회 → 초안 저장')
+
+
+def footer():
+    st.html('<div class="foot"><b>실습노트</b><span>실습용 공개 데모</span>'
+            '<span>실제 개인정보나 비공개 문서를 사용하지 마세요.</span></div>')

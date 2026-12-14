@@ -2,11 +2,11 @@ import streamlit as st
 import pandas as pd
 import altair as alt
 from pathlib import Path
-from .style import title,section,result,note
+from .style import title,section,result,note,workspace
 from .client import call
 
 def show():
-    title('02','DATA STUDIO','데이터 분석','승객 정보를 바꿔 생존 확률을 예측하거나 두 데이터셋의 분포를 살펴보세요.')
+    title('데이터 분석','타이타닉 생존 확률을 예측하고 모델을 비교하거나, 영화 평점과 신생아 이름 통계를 살펴보세요.')
     menu=st.radio('분석 선택',['생존 예측','모델 비교','영화 평점','신생아 이름'],horizontal=True,label_visibility='collapsed')
     if menu in ['영화 평점','신생아 이름']:
         eda(call('/api/ml/eda'),menu)
@@ -22,17 +22,18 @@ def show():
         st.caption('두 번째 표는 기준 모델과의 비교입니다. 실제 생존 결과로 평가한 성능은 위 교차검증 표를 봅니다. PR-AUC는 사다리꼴 적분, AP는 평균 정밀도입니다.')
         st.download_button('418명 비교표 내려받기',Path('data/comparison.csv').read_bytes(),'comparison.csv')
         return
-    a,b=st.columns([1.35,1])
+    a,b=workspace()
     with a:
-        with st.form('passenger'):
-            section('탑승객 정보')
+        with st.form('passenger',border=False):
+            section('탑승객 정보',1)
             l,h=st.columns(2)
             row=dict(Pclass=l.selectbox('객실 등급',[1,2,3],index=2),Sex=h.selectbox('성별',['male','female'],format_func=lambda x:'남성' if x=='male' else '여성'),
                      Age=l.number_input('나이',1,99,26),Fare=h.number_input('운임',0.,1000.,15.),
                      SibSp=l.number_input('형제·배우자 수',0,12,0),Parch=h.number_input('부모·자녀 수',0,12,0),
                      Title=l.selectbox('호칭',['Mr','Mrs','Miss','Master','Rare']),Embarked=h.selectbox('탑승 항구',['S','C','Q']))
-            run=st.form_submit_button('생존 확률 예측',type='primary',width='stretch')
+            run=st.form_submit_button('생존 확률 예측',type='primary',width='stretch',icon=':material/analytics:')
     with b:
+        section('예측 결과',2)
         if run:
             x=call('/api/ml/predict','POST',json=row)
             p=x['probability']
@@ -50,7 +51,7 @@ def eda(d,menu):
         a.metric('평점 수',f"{d['ratings']:,}");b.metric('이용자',f"{d['users']:,}");c.metric('평균 평점',f"{d['average']:.2f} / 5")
         section('MovieLens 1M · 장르별 평균 평점')
         df=pd.DataFrame(d['genres'])
-        chart=alt.Chart(df).mark_bar(color='#087569',cornerRadiusEnd=3).encode(
+        chart=alt.Chart(df).mark_bar(color='#3666AD',cornerRadiusEnd=3).encode(
             x=alt.X('mean:Q',title='평균 평점',scale=alt.Scale(domain=[0,5])),
             y=alt.Y('genre:N',sort='-x',title=None),tooltip=['genre','mean','size']).properties(height=360)
         st.altair_chart(chart,width='stretch')
@@ -61,7 +62,7 @@ def eda(d,menu):
         year=st.slider('비교 연도',1880,2010,2010)
         part=df[df.year==year]
         section('미국 신생아 이름 · 성별 상위 10개 이름이 차지하는 비율')
-        st.line_chart(df.pivot(index='year',columns='sex',values='share').rename(columns={'F':'여아','M':'남아'}),color=['#07816e','#ce7926'],height=280,y_label='비율 (%)')
+        st.line_chart(df.pivot(index='year',columns='sex',values='share').rename(columns={'F':'여아','M':'남아'}),color=['#2455AC','#AC551B'],height=280,y_label='비율 (%)')
         for col,(_,r) in zip(st.columns(2),part.iterrows()):
             col.metric(f"{year}년 {'여아' if r.sex=='F' else '남아'} · 1위 {r.top}",f'{r.share:.2f}%')
         note('남아의 상위 10개 이름 비중은 1880년 44.22%에서 2010년 8.96%로 낮아졌습니다. 분모는 해당 연도와 성별로 자료에 기록된 출생 수입니다.')

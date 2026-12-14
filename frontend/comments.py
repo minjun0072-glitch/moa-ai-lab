@@ -2,13 +2,13 @@ import secrets,time
 from datetime import datetime,timedelta,timezone
 import pandas as pd
 import streamlit as st
-from .style import section,title,result,note
+from .style import section,title,result,workspace,empty_reply
 from .client import call
 
 LABEL={'pending':'대기','processing':'처리 중','completed':'완료','failed':'실패','paused':'보류'}
 
 def show(engine):
-    title('01','COMMENT DESK','댓글 답변','가상의 학습 공간 ‘모아스터디’에 들어온 문의를 접수하고, FAQ에 근거한 답변 초안을 만듭니다.')
+    title('댓글 답변','가상 학습 공간 ‘모아스터디’에 문의를 보내고, 자주 묻는 질문(FAQ)을 바탕으로 만든 답변 초안을 확인하세요.',engine=engine)
     prefs=call('/api/settings')
     with st.expander('자동 답변 설정  ·  '+('사용 중' if prefs['enabled'] else '꺼짐')+'  ·  '+prefs['tone']):
         a,b,c=st.columns([1.5,2,1],vertical_alignment='bottom')
@@ -18,16 +18,16 @@ def show(engine):
             call('/api/settings','PATCH',json={'enabled':enabled,'tone':tone})
             st.rerun()
         st.caption('자동 답변을 끄면 새 댓글만 저장합니다. 답변은 실제 사이트에 게시되지 않습니다.')
-    left,right=st.columns([1,1.1],gap='medium')
+    left,right=workspace()
     with left:
-        with st.form('comment'):
-            section('새 댓글 보내기')
+        with st.form('comment',border=False):
+            section('새 댓글 보내기',1)
             col1,col2=st.columns(2)
             author=col1.text_input('작성자',value='방문자',max_chars=40)
             post=col2.text_input('게시글 ID',value='study-01',max_chars=64)
             content=st.text_area('문의 내용',value='주말에도 문을 여나요? 평일 운영 시간도 궁금해요.',height=98,max_chars=1200)
             st.caption('개인정보를 입력하지 마세요. 전송할 때마다 새 댓글 ID를 만듭니다.')
-            send=st.form_submit_button('웹훅으로 전송',type='primary',width='stretch')
+            send=st.form_submit_button('웹훅으로 전송',type='primary',width='stretch',icon=':material/send:')
         if send:
             cid='c-'+secrets.token_hex(4)
             reply=call('/webhook/comment','POST',json=dict(comment_id=cid,post_id=post,author=author,
@@ -39,9 +39,10 @@ def show(engine):
             with st.expander('FastAPI 접수 응답 · HTTP 202'):
                 st.json(st.session_state['receipt'])
     with right:
-        top,action=st.columns([3,1.3],vertical_alignment='center')
-        with top:section('접수 결과와 답변 초안')
-        action.button('새로고침',width='stretch')
+        with st.container(horizontal=True,horizontal_alignment='distribute',
+                          vertical_alignment='center',gap='xsmall',key='result_head'):
+            section('접수 결과와 답변 초안',2)
+            st.button('새로고침',icon=':material/refresh:',type='tertiary')
         rows=call('/api/comments')
         if rows and rows[0]['status'] in ('processing','pending'):
             with st.spinner('근거를 찾아 답변을 준비하고 있습니다.'):
@@ -50,11 +51,7 @@ def show(engine):
                     rows=call('/api/comments')
                     if rows[0]['status'] not in ('processing','pending'): break
         if not rows:
-            result('시작하기','첫 문의를 보내 보세요.','왼쪽의 예시를 전송하면 접수 결과와 FAQ 근거가 여기에 표시됩니다.')
-            st.markdown('**다른 예시 질문**')
-            st.write('노트북은 몇 시간 빌릴 수 있나요?')
-            st.write('스터디룸을 예약하려면 어떻게 하나요?')
-            note('댓글 수신 → 중복 확인 → FAQ 조회 → 초안 저장')
+            empty_reply()
         else:
             by_id={r['comment_id']:r for r in rows}
             selected=st.selectbox('댓글 선택',options=list(by_id),format_func=lambda c:
@@ -72,7 +69,7 @@ def show(engine):
                     st.rerun()
             else:st.info('답변 처리 중입니다. 잠시 후 새로고침을 누르세요.')
             with st.expander('입력값과 처리 상태 보기'):st.json(r)
-    with st.container():
+    with st.container(key='overview'):
         cols=st.columns(4)
         for col,lab,num in zip(cols,['전체 댓글','처리 중 · 대기','완료','실패 · 보류'],
           [len(rows),sum(r['status'] in ['processing','pending'] for r in rows),
