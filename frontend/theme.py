@@ -16,8 +16,9 @@ header[data-testid=stHeader] { background:rgba(255,255,255,.97); }
   font-family:var(--sans); letter-spacing:-.024em;
 }
 .stApp p { line-height:1.6; word-break:keep-all; overflow-wrap:anywhere; }
+.stApp [data-testid=stCaptionContainer] { opacity:1; }
 .stApp [data-testid=stCaptionContainer] p, .stApp small {
-  color:var(--muted); font-size:.84rem; line-height:1.6;
+  color:var(--muted); font-size:.875rem; line-height:1.6;
 }
 /* One white band runs behind the wordmark and all five destinations. */
 .st-key-masthead { position:relative; isolation:isolate; }
@@ -38,7 +39,9 @@ header[data-testid=stHeader] { background:rgba(255,255,255,.97); }
   color:#40556e; font-size:.82rem; letter-spacing:-.01em; white-space:nowrap; }
 .live i { width:7px; height:7px; background:#158263; border-radius:50%; margin-right:.2rem; }
 .st-key-masthead [data-testid=stPopover] button { border-color:#cdd7e4; background:white; min-height:38px; }
-.st-key-masthead [data-testid=stPopover] button p { font-size:.88rem; font-weight:600; }
+.st-key-masthead [data-testid=stPopover] button p { font-size:.875rem; font-weight:600; white-space:nowrap; }
+.st-key-masthead [data-testid=stPopoverButton] { padding:.35rem .45rem; }
+.st-key-masthead [data-testid=stPopoverButton] [data-has-shortcut] { gap:.32rem; }
 .stApp .stButtonGroup { width:100%; margin-top:.55rem; }
 .stApp .stButtonGroup div:has(> button) {
   display:grid; width:100%; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0;
@@ -48,9 +51,10 @@ header[data-testid=stHeader] { background:rgba(255,255,255,.97); }
   display:flex; align-items:center; justify-content:center; gap:.55rem; position:relative;
   border:0; border-radius:0; min-height:3.25rem; margin:0; padding:.6rem .12rem;
   color:#52647b; font-weight:500; box-shadow:none; background:transparent;
-  width:100%; min-width:0; transition:color .12s,background .12s;
+  width:100%; min-width:0; height:auto; transition:color .12s,background .12s;
 }
-.stApp .stButtonGroup button p { font-size:.97rem; font-weight:inherit; color:inherit; line-height:1.35; }
+.stApp .stButtonGroup button > div { width:auto; flex:0 0 auto; }
+.stApp .stButtonGroup button p { font-size:1rem; font-weight:inherit; color:inherit; line-height:1.375; }
 .stApp .stButtonGroup button::before {
   content:""; display:block; height:1.2rem; width:1.2rem; flex:none; background:currentColor;
   mask:var(--symbol) center / contain no-repeat;
@@ -69,8 +73,8 @@ header[data-testid=stHeader] { background:rgba(255,255,255,.97); }
 .intro > div { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; justify-content:space-between; }
 .stApp .intro h1 { font-size:1.82rem; line-height:1.36; font-weight:750; color:var(--ink);
   padding:0; margin:0; letter-spacing:-.055em; }
-.stApp .intro p { margin:.36rem 0 0; font-size:.96rem; color:var(--muted); }
-.method { color:var(--muted); font-size:.85rem; letter-spacing:-.015em; }
+.stApp .intro p { margin:.36rem 0 0; font-size:1rem; color:var(--body); }
+.method { color:var(--muted); font-size:.875rem; letter-spacing:-.015em; }
 .method b { color:var(--body); font-weight:650; }
 .stApp .stExpander details { background:white; border:1px solid var(--hair); border-radius:10px; }
 .stApp .stExpander summary { color:var(--body); min-height:42px; }
@@ -98,7 +102,7 @@ header[data-testid=stHeader] { background:rgba(255,255,255,.97); }
 .stApp :is([data-baseweb=input],[data-baseweb=textarea],[data-baseweb=select]>div):focus-within {
   border-color:#285bb0; box-shadow:0 0 0 2px #e1ebfc;
 }
-.stApp :is(input,textarea,[data-baseweb=select]) { font-size:.96rem; color:var(--ink); }
+.stApp :is(input,textarea,[data-baseweb=select]) { font-size:1rem; color:var(--ink); }
 .stApp textarea { line-height:1.65; }
 .stApp button:is([kind=primary],[kind=primaryFormSubmit],[data-testid^=stBaseButton-primary]) {
   background:#224f9c; border:1px solid #224f9c; color:#fff; min-height:44px; border-radius:8px;
@@ -106,18 +110,18 @@ header[data-testid=stHeader] { background:rgba(255,255,255,.97); }
 .stApp button:is([kind=primary],[kind=primaryFormSubmit],[data-testid^=stBaseButton-primary]):hover {
   background:#193f80; border-color:#193f80;
 }
-.stApp button[data-testid^=stBaseButton-primary] p { font-size:.98rem; font-weight:650; }
+.stApp button[data-testid^=stBaseButton-primary] p { font-size:1rem; font-weight:650; }
 .stApp [data-testid=stImage] img { border-radius:9px; }
 .stApp [data-testid=stFileUploaderDropzone] { background:#f5f8fc; border:1px dashed #a8bad1; }
 .stApp [data-testid=stFileUploaderDropzone] small { color:var(--muted); }
 .result,.waiting { background:var(--tint); padding:1.15rem 1.25rem; border:1px solid #dbe6f7;
-  border-radius:10px; line-height:1.7; font-size:.97rem; color:#2e425f;
+  border-radius:10px; line-height:1.7; font-size:1rem; color:#2e425f;
   overflow-wrap:anywhere; word-break:keep-all; }
 .result span { display:block; font-size:.82rem; font-weight:650; margin-bottom:.32rem; color:var(--accent); }
 .result strong,.waiting strong { font-size:1.1rem; font-weight:710; letter-spacing:-.035em;
   line-height:1.5; margin-bottom:.35rem; color:#173961; display:block; }
 .result .huge { font-size:2.35rem; letter-spacing:-.035em; font-variant-numeric:tabular-nums; }
-.stApp .waiting p { margin:0; font-size:.94rem; }
+.stApp .waiting p { margin:0; font-size:1rem; }
 .examples { margin-top:1.1rem; color:var(--body); font-size:.93rem; }
 .examples strong { font-size:.9rem; color:var(--ink); }
 .examples ul { margin:.4rem 0 0; padding-left:1.2rem; }
@@ -135,15 +139,15 @@ header[data-testid=stHeader] { background:rgba(255,255,255,.97); }
   .stApp [data-testid=stMainBlockContainer] { padding:3.65rem 1.1rem 1.3rem; }
   .stApp .st-key-workspace [data-testid=stColumn]:not(.st-key-workspace [data-testid=stColumn] [data-testid=stColumn]) { padding:1rem; }
   .stApp .stButtonGroup button { gap:.35rem; }
-  .stApp .stButtonGroup button p { font-size:.89rem; }
+  .stApp .stButtonGroup button p { font-size:.9375rem; }
   .st-key-masthead [data-testid=stHorizontalBlock] { gap:.7rem; grid-template-columns:minmax(0,1fr) 9rem; }
 }
 @media(max-width:720px) {
   .brand .course { display:none; }
   .stApp .stButtonGroup button { flex-direction:column; min-height:3.8rem; gap:.3rem; padding:.45rem 0 .65rem; }
-  .stApp .stButtonGroup button p { font-size:clamp(.76rem,3.25vw,.88rem); white-space:normal; word-break:keep-all; }
+  .stApp .stButtonGroup button p { font-size:.8125rem; white-space:normal; word-break:keep-all; }
   .stApp .intro h1 { font-size:1.55rem; }
-  .stApp .intro p { font-size:.9rem; }
+  .stApp .intro p { font-size:.9375rem; }
   .stApp .section { font-size:1rem; }
   .st-key-overview [data-testid=stHorizontalBlock] { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem; }
   .st-key-overview [data-testid=stColumn] { width:100%; min-width:0; }
@@ -159,9 +163,12 @@ header[data-testid=stHeader] { background:rgba(255,255,255,.97); }
   .st-key-masthead [data-testid=stHorizontalBlock] { grid-template-columns:minmax(0,1fr) 8.3rem; gap:.5rem; }
   .stApp .st-key-workspace [data-testid=stColumn]:not(.st-key-workspace [data-testid=stColumn] [data-testid=stColumn]) { padding:1rem .9rem; }
 }
-@media(max-width:380px) {
-  .stApp .stButtonGroup button p { width:3.15em; }
+@media(max-width:385px) {
+  .stApp .stButtonGroup button { min-height:4.875rem; }
+  .stApp .stButtonGroup button p { width:3.15em; line-height:1.3; }
   .live { gap:.05rem; }
+  .st-key-masthead [data-testid=stPopoverButton] { padding:.3rem .18rem; }
+  .st-key-masthead [data-testid=stPopoverButton] p { font-size:.8125rem; }
   .st-key-masthead [data-testid=stHorizontalBlock] { grid-template-columns:minmax(0,1fr) 7.7rem; gap:.3rem; }
 }
 """
