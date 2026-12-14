@@ -57,6 +57,8 @@ class Lab(unittest.TestCase):
     def test_training(self):
         report=self.c.get('/api/ml/report').json()
         self.assertEqual((len(report['scores']),report['agreement']),(6,371))
+        self.assertEqual([(r['pclass'],r['survived'],r['total']) for r in report['by_class']],
+                         [(1,136,216),(2,87,184),(3,119,491)])
         d=self.c.get('/api/ml/eda').json()
         self.assertEqual((d['ratings'],len(d['names'])),(1000209,262))
         row=dict(Pclass=3,Sex='male',Age=26,SibSp=0,Parch=0,Fare=15,Embarked='S',Title='Mr')
@@ -71,6 +73,7 @@ class Lab(unittest.TestCase):
         def ask(q):return self.c.post('/api/rag',files={'file':('guide.txt',(DATA/'guide.txt').read_bytes())},data={'question':q}).json()
         self.assertIn('14일',ask('분실물은 며칠간 보관하나요?')['answer'])
         self.assertEqual(ask('우주선의 속력은?')['engine'],'abstain')
+        self.assertEqual(ask('ZZZZZZZ')['engine'],'abstain')
     def test_gemini_adapter(self):
         from backend.generation import compose
         from langchain_core.runnables import RunnableLambda

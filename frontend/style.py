@@ -42,13 +42,14 @@ def brand():
         <span class="live"><i></i><span>FastAPI</span> 연결됨</span></div>""")
 
 
-def title(name, lead, *, model='', engine=None):
+def title(name, lead='', *, model='', engine=None):
     if engine:
         model = '답변 방식 &nbsp; <b>' + ('Gemini + LangChain' if engine == 'gemini' else '로컬 검색') + '</b>'
     else:
         model = escape(model)
     tag = f'<span class="method">{model}</span>' if model else ''
-    st.html(f'<div class="intro"><div><h1>{escape(name)}</h1>{tag}</div><p>{escape(lead)}</p></div>')
+    description = f'<p>{escape(lead)}</p>' if lead else ''
+    st.html(f'<div class="intro"><div><h1>{escape(name)}</h1>{tag}</div>{description}</div>')
 
 
 def workspace():
@@ -73,13 +74,12 @@ def result(sub, heading, text='', big=False):
 
 def empty_reply():
     st.html("""<div class="waiting">
-        <strong>첫 문의를 보내 보세요.</strong>
-        <p>예시 그대로 전송해도 됩니다. 답변 초안과 참고한 FAQ가 여기에 표시됩니다.</p>
+        <strong>문의 예시를 전송해 보세요.</strong>
+        <p>‘주말’과 ‘운영 시간’이 들어간 댓글은 운영 시간 규정과 연결됩니다.</p>
         </div>
         <div class="examples"><strong>다른 예시 질문</strong>
-        <ul><li>노트북은 몇 시간 빌릴 수 있나요?</li>
+        <ul><li>노트북을 빌리려면 뭐가 필요한가요?</li>
         <li>스터디룸을 예약하려면 어떻게 하나요?</li></ul></div>""")
-    note('댓글 수신 → 중복 확인 → FAQ 조회 → 초안 저장')
 
 
 def footer():

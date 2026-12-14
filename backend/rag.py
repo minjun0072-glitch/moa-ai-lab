@@ -52,9 +52,12 @@ def split_pages(body,kind):
 def ask(body,kind,question,engine,key=''):
     docs=split_pages(body,kind)
     embed=KoreanTFIDF([d.page_content for d in docs])
-    db=InMemoryVectorStore(embedding=embed)
-    db.add_documents(docs)
-    pairs=db.similarity_search_with_score(question,k=3)
+    # A question with no indexed character sequences has no cosine direction.
+    pairs=[]
+    if any(embed.embed_query(question)):
+        db=InMemoryVectorStore(embedding=embed)
+        db.add_documents(docs)
+        pairs=db.similarity_search_with_score(question,k=3)
     sources=[{**doc.metadata,'text':doc.page_content,'score':round(float(score),4)}
              for doc,score in pairs if score>=.055]
     if not sources:

@@ -54,7 +54,14 @@ def pipeline(name):
 
 @lru_cache(maxsize=1)
 def report():
-    return json.loads((DATA/'results.json').read_text(encoding='utf-8'))
+    metrics = json.loads((DATA/'results.json').read_text(encoding='utf-8'))
+    # Historical rates are descriptive statistics, separate from individual predictions.
+    train = pd.read_csv(DATA/'train_features.csv', usecols=['Pclass','Survived'])
+    metrics['by_class'] = [
+        dict(pclass=int(k), survived=int(group.sum()), total=len(group))
+        for k, group in train.groupby('Pclass')['Survived']
+    ]
+    return metrics
 
 @lru_cache(maxsize=1)
 def fitted():
